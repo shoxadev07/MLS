@@ -18,10 +18,10 @@ repositories {
     mavenCentral()
 }
 
-dependencies {implementation("org.springframework.boot:spring-boot-starter")
+dependencies {
+    implementation("org.springframework.boot:spring-boot-starter")
     implementation("org.springframework.boot:spring-boot-starter-webmvc")
     implementation("org.springframework.boot:spring-boot-starter-data-jpa")
-    implementation("org.springframework.boot:spring-boot-starter-security")
     implementation("org.springframework.boot:spring-boot-starter-data-redis")
 
     // Redis Client
@@ -44,9 +44,9 @@ dependencies {implementation("org.springframework.boot:spring-boot-starter")
 
     // Test
     testImplementation("org.springframework.boot:spring-boot-starter-test")
-    testImplementation("org.springframework.security:spring-security-test")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
+
 
 
 

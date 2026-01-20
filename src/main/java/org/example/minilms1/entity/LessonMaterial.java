@@ -1,48 +1,55 @@
 package org.example.minilms1.entity;
 
 import jakarta.persistence.*;
-import jdk.jshell.Snippet;
-import lombok.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
 
 import java.time.LocalDateTime;
-@Builder
+
+@Entity
+@Table(name = "lesson_materials")
+@Data
 @NoArgsConstructor
 @AllArgsConstructor
-@Entity (name = "lesson")
-@Getter
-@Setter
-@Data
+@Builder
 public class LessonMaterial {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    @Column(length = 100, name = "lesson_id")
-    private Long lessonId;
 
-    @Column(length = 100, name = "title")
+    @Column(nullable = false, unique = true)
     private String title;
 
-    @Column(name = "description")
+    @Column(length = 1000)
     private String description;
 
-    @Column (name = "file_name")
-    private String fileName;
-
-    @Column (name = "file_url")
-    private String fileUrl;
-
-    @Column(name = "file_size")
-    private Long fileSize;
+    @Column(name = "original_name")
+    private String originalName;
 
     @Column(name = "content_type")
     private String contentType;
-    @Enumerated(EnumType.STRING)
-    private Status status = Status.ACTIVE;
 
+    @Column(name = "lesson_id")
+    private Long lessonId;
+
+    private Long size;
+
+    private String key;
+
+    @Enumerated(EnumType.STRING)
+    private Status status;
 
     @CreationTimestamp
     @Column(name = "created_at", nullable = false, updatable = false)
-    private LocalDateTime createdAt = LocalDateTime.now();
+    private LocalDateTime createdAt;
+
+    @UpdateTimestamp
+    @Column(name = "updated_at")
+    private LocalDateTime updatedAt;
+
 }
